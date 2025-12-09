@@ -11,15 +11,16 @@ services:
       - /app/node_modules
     environment:
       PORT: 3000
-      REDIS_URL: redis://redis:6379
+      REDIS_URL: redis://redis:6379    
     healthcheck:
+      # troque o wget por node (alpine não tem wget)
       test: ["CMD", "node", "-e", "fetch('http://localhost:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 10s
       timeout: 3s
       retries: 5
     depends_on:
       redis:
-        condition: service_started
+        condition: service_started      
 
   api:
     build:
@@ -30,7 +31,7 @@ services:
       - "8080:3000"
     environment:
       PORT: 3000
-      REDIS_URL: redis://redis:6379
+      REDIS_URL: redis://redis:6379    
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://localhost:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 10s
@@ -38,7 +39,7 @@ services:
       retries: 5
     depends_on:
       redis:
-        condition: service_started
+        condition: service_started       
 
   redis:
     image: redis:7

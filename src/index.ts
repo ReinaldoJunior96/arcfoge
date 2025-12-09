@@ -4,7 +4,7 @@ import { registry, httpDuration, httpErrors } from "./metrics";
 import healthRoutes from "./routes/health.route";
 import pingRoutes from "./routes/ping.route";
 import demoRoutes from "./routes/demo.route";
-
+import productRoutes from "./routes/product.route";
 
 const app = Fastify({ logger: true });
 
@@ -27,7 +27,7 @@ if (reply.statusCode >= 400) httpErrors.labels(route, status).inc();
 await app.register(healthRoutes);
 await app.register(pingRoutes);
 await app.register(demoRoutes);
-
+await app.register(productRoutes);
 
 // métricas
 app.get("/metrics", async (_req, reply) => {
